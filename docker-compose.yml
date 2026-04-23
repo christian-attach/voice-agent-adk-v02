@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  voice-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: voice-agent:local
+    container_name: voice-agent
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      # Override specific vars for local development
+      - ENV=development
+      - LOG_LEVEL=debug
+      - ALLOWED_ORIGINS=["*"]
+    volumes:
+      # Mount source for hot-reload in dev (comment out for prod-like testing)
+      - ./backend:/app/backend:ro
+      - ./frontend:/app/frontend:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request;
+            urllib.request.urlopen('http://localhost:8080/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional: run tests in an isolated container
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: voice-agent:test
+    working_dir: /build
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/build
+    volumes:
+      - .:/build:ro
+    entrypoint: [ "python", "-m", "pytest", "tests/", "-v", "--tb=short" ]
+    profiles:
+      - test # only runs with: docker compose --profile test up tests

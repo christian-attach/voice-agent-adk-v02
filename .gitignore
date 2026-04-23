@@ -1,0 +1,59 @@
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ── Virtual environments ──────────────────────────────────────────
+.venv/
+venv/
+env/
+.env.local
+ENV/
+
+# ── Secrets & credentials — NEVER commit these ───────────────────
+.env
+*.json
+!package.json
+service-account*.json
+gcp-credentials*.json
+*_credentials.json
+*_key.json
+
+# ── IDE / editors ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Test / coverage ───────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+# ── Docker ───────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Node (if frontend tooling added later) ───────────────────────
+node_modules/
+.npm/
+.yarn/
+
+# ── Cloud Run / GCP ──────────────────────────────────────────────
+.gcloudignore
+app.yaml
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+logs/

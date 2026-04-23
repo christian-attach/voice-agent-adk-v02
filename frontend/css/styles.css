@@ -1,0 +1,243 @@
+/* styles.css — Voice Agent UI */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --border: #2e3145;
+  --accent: #4f8ef7;
+  --accent-h: #6ba3ff;
+  --danger: #f74f4f;
+  --warn: #f7c94f;
+  --success: #4ff794;
+  --text: #e8eaf6;
+  --text-muted: #8b8fa8;
+  --radius: 10px;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+.app {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Status indicator ───────────────────────────────────────────────────── */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+#status {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.status--idle {
+  color: var(--text-muted);
+}
+.status--connecting {
+  color: var(--warn);
+}
+.status--ready {
+  color: var(--success);
+}
+.status--speaking {
+  color: var(--accent);
+}
+.status--agent_turn {
+  color: var(--accent-h);
+}
+.status--error {
+  color: var(--danger);
+}
+.status--disconnected {
+  color: var(--warn);
+}
+
+.status--ready ~ * .status-dot,
+.status--speaking ~ * .status-dot {
+  background: var(--success);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-h);
+}
+
+.btn-secondary {
+  background: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #3a3f5c;
+}
+
+/* ── Prompt editor ──────────────────────────────────────────────────────── */
+.prompt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prompt-group label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+textarea#prompt-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.75rem;
+  resize: vertical;
+  min-height: 90px;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+textarea#prompt-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ── Log ────────────────────────────────────────────────────────────────── */
+#log {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  font-family: "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.log-line {
+  color: var(--text-muted);
+}
+.log-line--warn {
+  color: var(--warn);
+}
+.log-line--error {
+  color: var(--danger);
+}
+
+/* ── Pulse animation for SPEAKING state ─────────────────────────────────── */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.status--speaking,
+.status--agent_turn {
+  animation: pulse 1.4s ease-in-out infinite;
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <main class="app" role="main">
+      <!-- Header -->
+      <header class="app-header">
+        <h1>🎙 Voice Agent</h1>
+        <p>Real-time conversational AI powered by Gemini Live + Google ADK</p>
+      </header>
+
+      <!-- Connection & controls -->
+      <section class="card" aria-label="Controls">
+        <h2>Connection</h2>
+
+        <div class="status-row">
+          <div class="status-dot" aria-hidden="true"></div>
+          <span
+            id="status"
+            class="status status--idle"
+            role="status"
+            aria-live="polite"
+            >IDLE</span
+          >
+        </div>
+
+        <div class="btn-row">
+          <button
+            id="btn-start"
+            class="btn-primary"
+            aria-label="Start voice session"
+          >
+            ▶ Start
+          </button>
+
+          <button
+            id="btn-stop"
+            class="btn-secondary"
+            disabled
+            aria-label="Stop voice session"
+          >
+            ■ Stop
+          </button>
+        </div>
+      </section>
+
+      <!-- Dynamic prompt -->
+      <section class="card" aria-label="System prompt editor">
+        <h2>System Prompt</h2>
+        <div class="prompt-group">
+          <label for="prompt-input">
+            Enter a new system prompt and click Apply — takes effect on the
+            current session.
+          </label>
+          <textarea
+            id="prompt-input"
+            placeholder="You are a helpful, friendly voice assistant…"
+            rows="4"
+            aria-label="System prompt"
+          ></textarea>
+        </div>
+        <div class="btn-row">
+          <button
+            id="btn-set-prompt"
+            class="btn-secondary"
+            aria-label="Apply system prompt"
+          >
+            Apply Prompt
+          </button>
+        </div>
+      </section>
+
+      <!-- Activity log -->
+      <section class="card" aria-label="Activity log">
+        <h2>Log</h2>
+        <div
+          id="log"
+          role="log"
+          aria-live="polite"
+          aria-label="Activity log"
+        ></div>
+      </section>
+    </main>
+
+    <script type="module" src="/static/js/app.js"></script>
+  </body>
+</html>
